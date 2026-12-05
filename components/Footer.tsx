@@ -1,7 +1,11 @@
 
 import React from 'react';
 
-const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate: (view: 'terms' | 'privacy') => void;
+}
+
+const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer id="company" className="bg-[#121212] text-white pt-32 pb-16 px-6 md:px-10 relative overflow-hidden">
       {/* Background Giant Text */}
@@ -46,8 +50,8 @@ const Footer: React.FC = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-end gap-8 pt-10 border-t border-white/10">
           <div className="flex gap-12 text-[10px] font-black uppercase tracking-widest opacity-40">
-             <a href="#" className="hover:text-white transition-colors">プライバシーポリシー</a>
-             <a href="#" className="hover:text-white transition-colors">利用規約</a>
+             <button onClick={() => onNavigate('privacy')} className="hover:text-white transition-colors uppercase">プライバシーポリシー</button>
+             <button onClick={() => onNavigate('terms')} className="hover:text-white transition-colors uppercase">利用規約</button>
           </div>
           <p className="text-[9px] font-black tracking-[0.4em] uppercase opacity-20">© 2026 G2. 限界を超え、その先へ。</p>
         </div>

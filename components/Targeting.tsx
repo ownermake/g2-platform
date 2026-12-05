@@ -2,10 +2,10 @@
 import React from 'react';
 
 interface TargetingProps {
-  onActionClick?: () => void;
+  onAdvertiserClick?: () => void;
 }
 
-const Targeting: React.FC<TargetingProps> = ({ onActionClick }) => {
+const Targeting: React.FC<TargetingProps> = ({ onAdvertiserClick }) => {
   return (
     <section id="targeting" className="bg-[#F2F2F2] py-20 md:py-32 px-6 md:px-10 overflow-hidden">
       <div className="max-w-7xl mx-auto">
@@ -48,8 +48,8 @@ const Targeting: React.FC<TargetingProps> = ({ onActionClick }) => {
               </p>
 
               <div className="mt-auto z-10">
-                <a 
-                  href="https://trident.catsys.jp/"
+                <a
+                  href="https://trident.catsys.jp/partner/register/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="neo-button inline-block text-center bg-white text-black px-6 py-5 md:py-6 font-black uppercase w-full tracking-tighter text-base sm:text-lg md:text-base lg:text-xl xl:text-2xl italic hover:bg-black hover:text-white transition-colors"
@@ -92,14 +92,12 @@ const Targeting: React.FC<TargetingProps> = ({ onActionClick }) => {
               </p>
 
               <div className="mt-auto z-10">
-                <a 
-                  href="https://trident.catsys.jp/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={onAdvertiserClick}
                   className="neo-button inline-block text-center bg-black text-white px-6 py-5 md:py-6 font-black uppercase w-full tracking-tighter text-base sm:text-lg md:text-base lg:text-xl xl:text-2xl italic hover:bg-[var(--blue)] transition-colors"
                 >
-                  広告主として登録する
-                </a>
+                  広告主として相談する
+                </button>
               </div>
             </div>
           </div>

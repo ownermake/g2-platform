@@ -1,10 +1,14 @@
 
 import React from 'react';
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onAdvertiserClick?: () => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onAdvertiserClick }) => {
   return (
     <section className="relative min-h-screen flex flex-col justify-center pt-24 md:pt-32 overflow-hidden bg-[#F2F2F2]">
-      
+
       <div className="px-6 md:px-10 mb-12 md:mb-20 fade-in-up visible z-10" style={{ transitionDelay: '0.1s' }}>
         <div className="mb-4 inline-block px-4 py-2 bg-black text-white text-[10px] md:text-xs font-bold tracking-[0.1em] neo-shadow uppercase">
           Performance Based Platform
@@ -24,6 +28,27 @@ const Hero: React.FC = () => {
             私たちは、広告の「質」と「信頼」に革命を起こします。
           </p>
         </div>
+
+        {/* CTA */}
+        <div className="mt-12 flex flex-col sm:flex-row gap-5 md:gap-6">
+          <a
+            href="https://trident.catsys.jp/partner/register/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="neo-button inline-block text-center bg-[var(--blue)] text-white px-8 md:px-10 py-5 font-black uppercase tracking-tighter text-lg md:text-2xl italic hover:bg-black transition-colors"
+          >
+            パートナー登録（無料）
+          </a>
+          <button
+            onClick={onAdvertiserClick}
+            className="neo-button inline-block text-center bg-white text-black px-8 md:px-10 py-5 font-black uppercase tracking-tighter text-lg md:text-2xl italic hover:bg-black hover:text-white transition-colors"
+          >
+            広告主として相談する
+          </button>
+        </div>
+        <p className="mt-5 text-xs md:text-sm font-bold text-gray-500">
+          パートナー登録は無料です（審査制）。広告主様はお問い合わせフォームからご相談ください。
+        </p>
       </div>
 
       <div className="pb-20"></div>

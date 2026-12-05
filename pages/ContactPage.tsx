@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-interface ContactPageProps {
-  onNavigate?: (view: 'home' | 'company' | 'vision' | 'guide' | 'contact') => void;
-}
-
-const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
+const ContactPage: React.FC = () => {
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -48,7 +46,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               今しばらくお待ちくださいませ。
             </p>
             <button 
-              onClick={() => onNavigate ? onNavigate('home') : window.location.reload()}
+              onClick={() => navigate('/')}
               className="bg-black text-white neo-button py-4 px-12 text-lg font-black tracking-widest uppercase hover:bg-[var(--blue)] transition-colors"
             >
               トップページへ戻る

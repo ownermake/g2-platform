@@ -1,5 +1,5 @@
-
 import React, { useEffect, useState } from 'react';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
@@ -21,13 +21,43 @@ import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TopActionHeader from './components/TopActionHeader';
 
-type View = 'home' | 'company' | 'vision' | 'guide' | 'contact' | 'terms' | 'privacy';
+const HomePage: React.FC<{ onAdvertiserClick: () => void }> = ({ onAdvertiserClick }) => (
+  <>
+    <Hero onAdvertiserClick={onAdvertiserClick} />
+    <TrustBar />
+    <About />
+    <Targeting onAdvertiserClick={onAdvertiserClick} />
+    <Genres />
+    <Features />
+    <Trust />
+    <HowToStart />
+    <Faq onAdvertiserClick={onAdvertiserClick} />
+    <Company />
+  </>
+);
 
 const App: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [currentView, setCurrentView] = useState<View>('home');
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const location = useLocation();
+  const navigate = useNavigate();
+  // ページ遷移アニメーション中は、切り替え前のページを表示し続ける
+  const [displayLocation, setDisplayLocation] = useState(location);
+
+  // URLが変わったら、ワイプ演出の後で表示ページを切り替え、トップへスクロールする
+  useEffect(() => {
+    if (location.pathname === displayLocation.pathname) return;
+    setIsTransitioning(true);
+    const t1 = setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      setDisplayLocation(location);
+      const t2 = setTimeout(() => setIsTransitioning(false), 150);
+      return () => clearTimeout(t2);
+    }, 450);
+    return () => clearTimeout(t1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,27 +94,12 @@ const App: React.FC = () => {
       clearTimeout(scanTimer);
       observer.disconnect();
     };
-  }, [currentView]);
+  }, [displayLocation.pathname]);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
-  const navigateTo = (view: View) => {
-    if (view === currentView) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      return;
-    }
-    setIsTransitioning(true);
-    setTimeout(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      setCurrentView(view);
-      setTimeout(() => {
-        setIsTransitioning(false);
-      }, 150);
-    }, 450);
-  };
-
-  const goContact = () => navigateTo('contact');
+  const goContact = () => navigate('/contact');
 
   return (
     <div className="relative min-h-screen">
@@ -117,40 +132,24 @@ const App: React.FC = () => {
       </div>
 
       <TopActionHeader onAdvertiserClick={goContact} />
-      <Navbar onJoinClick={openModal} onNavigate={navigateTo} currentView={currentView} />
+      <Navbar onJoinClick={openModal} />
 
       <main className={`${isTransitioning ? 'opacity-0' : 'opacity-100'} transition-opacity duration-200 relative z-10`}>
-        {currentView === 'home' ? (
-          <>
-            <Hero onAdvertiserClick={goContact} />
-            <TrustBar />
-            <About />
-            <Targeting onAdvertiserClick={goContact} />
-            <Genres />
-            <Features />
-            <Trust />
-            <HowToStart />
-            <Faq onAdvertiserClick={goContact} />
-            <Company />
-          </>
-        ) : currentView === 'company' ? (
-          <CompanyPage />
-        ) : currentView === 'vision' ? (
-          <VisionPage />
-        ) : currentView === 'contact' ? (
-          <ContactPage onNavigate={navigateTo} />
-        ) : currentView === 'terms' ? (
-          <TermsPage />
-        ) : currentView === 'privacy' ? (
-          <PrivacyPage />
-        ) : (
-          <GuidePage />
-        )}
+        <Routes location={displayLocation}>
+          <Route path="/" element={<HomePage onAdvertiserClick={goContact} />} />
+          <Route path="/company" element={<CompanyPage />} />
+          <Route path="/vision" element={<VisionPage />} />
+          <Route path="/guide" element={<GuidePage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
-      <Footer onNavigate={navigateTo} />
+      <Footer />
 
-      <ContactModal isOpen={isModalOpen} onClose={closeModal} onNavigate={navigateTo} />
+      <ContactModal isOpen={isModalOpen} onClose={closeModal} />
     </div>
   );
 };

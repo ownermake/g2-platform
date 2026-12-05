@@ -1,18 +1,19 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNavigate?: (view: 'home' | 'company' | 'vision' | 'guide' | 'contact') => void;
 }
 
-const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onNavigate }) => {
+const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
+  const navigate = useNavigate();
   if (!isOpen) return null;
 
   const goContact = () => {
     onClose();
-    if (onNavigate) onNavigate('contact');
+    navigate('/contact');
   };
 
   return (

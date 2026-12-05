@@ -95,13 +95,6 @@ const Features: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-start gap-3 bg-[var(--blue)] text-white p-4 md:p-5 border-2 border-white">
-                <span className="shrink-0 w-8 h-8 bg-white text-[var(--blue)] flex items-center justify-center font-black text-lg">✓</span>
-                <p className="font-bold text-sm md:text-base leading-relaxed">
-                  不正なクリックや条件外の成果は、検知して除外。疑わしい数字が報酬に混ざりません。
-                </p>
-              </div>
-
               <p className="mt-6 text-center font-bold text-sm text-white/60">
                 何が、いくら、どうなったか。全部が見えるから、安心して続けられます。
               </p>

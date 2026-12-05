@@ -27,7 +27,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView }) => {
       </div>
 
       {/* Direct Navigation Links (One-Click Access) */}
-      <div className="flex gap-2 sm:gap-4 md:gap-10 lg:gap-12 text-[10px] sm:text-[14px] md:text-[16px] font-black uppercase tracking-[0.02em] sm:tracking-[0.05em] items-center overflow-x-auto min-w-0">
+      <div className="flex gap-2 sm:gap-4 md:gap-6 lg:gap-8 xl:gap-12 text-[10px] sm:text-[14px] md:text-[16px] font-black uppercase tracking-[0.02em] sm:tracking-[0.05em] items-center overflow-x-auto min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {navItems.map((item) => (
           <button 
             key={item.view}
@@ -47,7 +47,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView }) => {
       </div>
 
       {/* Status Dot */}
-      <div className="hidden sm:flex items-center gap-3 bg-black text-white px-3 py-1.5 md:px-4 md:py-2 font-black text-[8px] md:text-xs tracking-widest italic border-2 border-black shrink-0">
+      <div className="hidden xl:flex items-center gap-3 bg-black text-white px-3 py-1.5 md:px-4 md:py-2 font-black text-[8px] md:text-xs tracking-widest italic border-2 border-black shrink-0">
         <span className="relative flex h-1.5 w-1.5 md:h-2 md:w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--blue)] opacity-75"></span>
           <span className="relative inline-flex rounded-full h-1.5 w-1.5 md:h-2 md:w-2 bg-[var(--blue)]"></span>

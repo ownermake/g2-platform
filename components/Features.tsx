@@ -105,8 +105,8 @@ const Features: React.FC = () => {
               <h3 className="heading-brutal text-3xl md:text-5xl text-[var(--blue)] italic tracking-tighter">絶対的透明性</h3>
             </div>
             <p className="text-lg md:text-2xl font-black leading-relaxed max-w-lg border-l-2 border-[var(--blue)] pl-6 italic">
-              ノイズを排し、真実だけを抽出する。<br />
-              すべてのトラフィックに、改ざん不能な証明を。
+              条件に合った成果だけを、広告主と当社の基準で承認します。<br />
+              承認・非承認の結果は、レポートで確認できます。
             </p>
           </div>
 

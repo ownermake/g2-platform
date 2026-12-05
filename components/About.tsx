@@ -37,11 +37,11 @@ const About: React.FC = () => {
             <div className="flex flex-col md:flex-row gap-12">
                <div className="flex-1 p-8 border-l-4 border-[var(--blue)]">
                  <h4 className="heading-brutal text-xl mb-4 text-[var(--blue)] italic font-black">純粋なデータ。</h4>
-                 <p className="text-sm font-bold opacity-60 leading-relaxed">すべてのトラフィックを可視化。不正の入り込む余地を完全に排除した、混じりけのない成果エビデンスを保証。</p>
+                 <p className="text-sm font-bold opacity-60 leading-relaxed">クリックから成果、承認・非承認まで、条件と結果をレポートで確認できる透明な仕組みです。</p>
                </div>
                <div className="flex-1 p-8 border-l-4 border-black">
                  <h4 className="heading-brutal text-xl mb-4 italic font-black">揺るぎない信頼。</h4>
-                 <p className="text-sm font-bold opacity-60 leading-relaxed">確実な支払い、迅速なサポート。ビジネスの根幹である「資本の流動性」を最高水準で維持します。</p>
+                 <p className="text-sm font-bold opacity-60 leading-relaxed">月末締め・翌々月15日払いの明確なルールと、専任サポートで支えます。</p>
                </div>
             </div>
           </div>

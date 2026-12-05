@@ -4,10 +4,16 @@ import React from 'react';
 interface ContactModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onNavigate?: (view: 'home' | 'company' | 'vision' | 'guide' | 'contact') => void;
 }
 
-const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
+const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onNavigate }) => {
   if (!isOpen) return null;
+
+  const goContact = () => {
+    onClose();
+    if (onNavigate) onNavigate('contact');
+  };
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-md overflow-y-auto">
@@ -49,6 +55,12 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                 <p className="font-bold text-xs md:text-sm leading-relaxed opacity-90">
                   初期費用や掲載料ではなく、実際の売上や獲得に対してのみ費用が発生。マーケティング予算を100%効率的に運用することが可能です。
                 </p>
+                <button
+                  onClick={goContact}
+                  className="neo-button mt-6 inline-block bg-white text-black px-8 py-4 font-black uppercase tracking-tighter text-base md:text-lg italic hover:bg-black hover:text-white transition-colors"
+                >
+                  お問い合わせフォームへ
+                </button>
               </div>
 
               {/* Separator Dot */}
@@ -67,6 +79,14 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                 <p className="font-bold text-xs md:text-sm leading-relaxed opacity-90">
                   自身のメディアやSNSの「影響力」を資本化。質の高い情報を発信することで、青天井の収益を目指すことができます。
                 </p>
+                <a
+                  href="https://trident.catsys.jp/partner/register/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="neo-button mt-6 inline-block bg-[var(--blue)] text-white px-8 py-4 font-black uppercase tracking-tighter text-base md:text-lg italic hover:bg-white hover:text-black transition-colors"
+                >
+                  パートナー登録へ（無料）
+                </a>
               </div>
             </div>
 

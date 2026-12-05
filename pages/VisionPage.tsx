@@ -130,7 +130,7 @@ const VisionPage: React.FC = () => {
             次世代のスタンダードを共に定義しませんか？
           </p>
           <a 
-            href="https://trident.catsys.jp/"
+            href="https://trident.catsys.jp/partner/register/"
             target="_blank"
             rel="noopener noreferrer"
             className="neo-button inline-block bg-white text-black px-12 py-6 heading-brutal text-2xl md:text-4xl italic hover:bg-black hover:text-white transition-colors"

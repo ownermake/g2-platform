@@ -42,9 +42,20 @@ const Targeting: React.FC<TargetingProps> = ({ onAdvertiserClick }) => {
                 </p>
               </div>
 
-              <p className="text-sm md:text-base font-bold mb-12 leading-relaxed opacity-90 max-w-lg z-10">
+              <p className="text-sm md:text-base font-bold mb-6 leading-relaxed opacity-90 max-w-lg z-10">
                 発信力・広告運用・集客スキルを、成果報酬として正当に評価されたい方へ。
                 G2は、案件数の多さを売りにするASPではありません。
+              </p>
+
+              <div className="flex flex-wrap gap-2 md:gap-3 mb-12 z-10">
+                {['SNS広告', 'ブログ・サイト', '動画'].map((media) => (
+                  <span key={media} className="bg-black text-white px-3 md:px-4 py-2 font-black text-xs md:text-sm tracking-tight border-2 border-white">
+                    {media}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xs md:text-sm font-bold mb-12 leading-relaxed opacity-70 max-w-lg z-10">
+                どの媒体でも、媒体に合った案件を提案します。SNS広告での配信を得意としています。
               </p>
 
               <div className="mt-auto z-10">

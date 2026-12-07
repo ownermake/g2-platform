@@ -49,6 +49,20 @@ const Hero: React.FC<HeroProps> = ({ onAdvertiserClick }) => {
         <p className="mt-5 text-xs md:text-sm font-bold text-gray-500">
           パートナー登録は無料です（審査制）。広告主様はお問い合わせフォームからご相談ください。
         </p>
+
+        {/* 検証済み事実の3ボックス */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 max-w-4xl">
+          {[
+            { title: '登録無料・審査あり', desc: 'パートナー登録は無料。掲載には事前の審査があります。' },
+            { title: '6ジャンル対応', desc: '金融・美容・健康・EC・通販・エンタメ・教育・アプリ。' },
+            { title: '月末締め・翌々月15日払い', desc: '承認された成果の報酬を、指定口座へ振り込みます。' },
+          ].map((box) => (
+            <div key={box.title} className="bg-white neo-border neo-shadow p-5 md:p-6">
+              <p className="font-black text-base md:text-lg tracking-tighter leading-tight mb-2">{box.title}</p>
+              <p className="font-bold text-xs md:text-sm text-gray-500 leading-relaxed">{box.desc}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="pb-20"></div>

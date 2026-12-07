@@ -4,8 +4,10 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import About from './components/About';
+import RewardFlow from './components/RewardFlow';
+import DiagnosticChart from './components/DiagnosticChart';
+import CtaBanner from './components/CtaBanner';
 import Features from './components/Features';
-import Trust from './components/Trust';
 import Targeting from './components/Targeting';
 import Genres from './components/Genres';
 import HowToStart from './components/HowToStart';
@@ -26,13 +28,16 @@ const HomePage: React.FC<{ onAdvertiserClick: () => void }> = ({ onAdvertiserCli
     <Hero onAdvertiserClick={onAdvertiserClick} />
     <TrustBar />
     <About />
+    <RewardFlow />
     <Targeting onAdvertiserClick={onAdvertiserClick} />
     <Genres />
+    <CtaBanner onAdvertiserClick={onAdvertiserClick} heading="まずは、ここから。" />
     <Features />
-    <Trust />
-    <HowToStart />
     <Faq onAdvertiserClick={onAdvertiserClick} />
+    <HowToStart />
+    <DiagnosticChart />
     <Company />
+    <CtaBanner onAdvertiserClick={onAdvertiserClick} dark heading="一緒に、始めませんか。" />
   </>
 );
 

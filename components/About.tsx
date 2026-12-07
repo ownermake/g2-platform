@@ -47,6 +47,33 @@ const About: React.FC = () => {
           </div>
 
         </div>
+
+        {/* ASPの仕組み：広告主 → G2 → パートナー → 成果 → 報酬 */}
+        <div className="mt-16 md:mt-24 fade-in-up">
+          <p className="font-black text-xs md:text-sm tracking-[0.3em] text-gray-400 mb-6">ASPの仕組み</p>
+          <div className="flex flex-col md:flex-row items-stretch gap-3 md:gap-4">
+            {[
+              { label: '広告主', note: '案件を出す' },
+              { label: 'G2', note: 'つなぐ・計測する' },
+              { label: 'パートナー', note: '紹介・配信する' },
+              { label: '成果', note: '購入・申込など' },
+              { label: '報酬', note: '承認された分だけ' },
+            ].map((item, i) => (
+              <React.Fragment key={item.label}>
+                <div className={`flex-1 neo-border neo-shadow p-5 md:p-6 text-center ${item.label === 'G2' ? 'bg-[var(--blue)] text-white' : 'bg-[var(--bg)]'}`}>
+                  <p className="font-black text-lg md:text-xl tracking-tighter">{item.label}</p>
+                  <p className="font-bold text-xs md:text-sm opacity-60 mt-1 leading-relaxed">{item.note}</p>
+                </div>
+                {i < 4 && (
+                  <div className="flex items-center justify-center text-2xl font-black text-[var(--blue)] md:py-0 py-1 rotate-90 md:rotate-0" aria-hidden="true">→</div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+          <p className="mt-6 font-bold text-sm text-gray-500 leading-relaxed">
+            G2は、広告主とパートナーをつなぐ場所です。詳しい仕組みは、アフィリエイトのガイドで説明しています。
+          </p>
+        </div>
       </div>
     </section>
   );

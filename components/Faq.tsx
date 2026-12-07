@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface FaqProps {
@@ -8,11 +7,11 @@ interface FaqProps {
 const faqs = [
   {
     q: 'パートナー登録に費用はかかりますか？',
-    a: 'パートナー登録は無料です。登録後に審査があり、審査を通過したメディア様が案件を掲載できます。',
+    a: 'パートナー登録は無料です。登録後に審査があり、審査を通過したメディアが案件を掲載できます。',
   },
   {
     q: '報酬はいつ支払われますか？',
-    a: '報酬は月末で締め、翌々月の15日にお支払いします。なお、振込手数料はパートナー様のご負担となります。',
+    a: '報酬は月末で締め、翌々月の15日にお支払いします。なお、振込手数料はパートナーの負担となります。',
   },
   {
     q: 'どんなジャンルの案件がありますか？',
@@ -21,6 +20,10 @@ const faqs = [
   {
     q: '登録後はどのように案件が決まりますか？',
     a: '審査後、メディアの内容に合った案件をご紹介・ご提案します。専任スタッフがサポートしますので、初めての方もご相談ください。',
+  },
+  {
+    q: '成果が承認されなかったら、報酬はどうなりますか？',
+    a: '成果条件を満たさなかった成果は承認されず、報酬は発生しません。承認・非承認の結果はレポートで確認できます。',
   },
 ];
 
@@ -35,39 +38,68 @@ const Faq: React.FC<FaqProps> = ({ onAdvertiserClick }) => {
           <h2 className="heading-brutal text-5xl md:text-7xl leading-none italic">
             よくある<span className="text-[var(--blue)]">質問</span>
           </h2>
+          <p className="mt-6 text-base md:text-lg font-bold text-gray-500 leading-relaxed max-w-2xl">
+            気になることは、ここで解決。もっと詳しく知りたい方は、アフィリエイトのガイドもご覧ください。
+          </p>
         </div>
 
-        <div className="space-y-6 fade-in-up">
-          {faqs.map((item) => (
-            <div key={item.q} className="neo-border neo-shadow bg-[var(--bg)] p-6 md:p-8">
-              <h3 className="font-black text-lg md:text-2xl tracking-tight mb-3">
-                <span className="text-[var(--blue)] heading-brutal italic mr-3">Q.</span>
-                {item.q}
-              </h3>
-              <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed pl-0 md:pl-10">
-                {item.a}
-              </p>
+        <div className="space-y-8 fade-in-up">
+          {faqs.map((item, idx) => (
+            <div key={item.q} className="space-y-3">
+              {/* 質問：右側の吹き出し */}
+              <div className="flex justify-end">
+                <div className="max-w-[85%] md:max-w-[75%]">
+                  <p className="text-right font-black text-[10px] md:text-xs tracking-widest text-gray-400 mb-2">あなた</p>
+                  <div className="bg-black text-white neo-border p-5 md:p-6">
+                    <p className="font-black text-base md:text-xl leading-relaxed tracking-tight">{item.q}</p>
+                  </div>
+                </div>
+              </div>
+              {/* 回答：左側の吹き出し */}
+              <div className="flex justify-start">
+                <div className="max-w-[85%] md:max-w-[75%]">
+                  <p className="font-black text-[10px] md:text-xs tracking-widest text-[var(--blue)] mb-2">G2</p>
+                  <div className="bg-[var(--bg)] neo-border neo-shadow p-5 md:p-6">
+                    <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed">{item.a}</p>
+                  </div>
+                </div>
+              </div>
+              {idx < faqs.length - 1 && (
+                <div className="pt-2 flex justify-center" aria-hidden="true">
+                  <span className="text-black/20 text-xl font-black leading-none">↓</span>
+                </div>
+              )}
             </div>
           ))}
 
-          <div className="neo-border neo-shadow bg-[var(--bg)] p-6 md:p-8">
-            <h3 className="font-black text-lg md:text-2xl tracking-tight mb-3">
-              <span className="text-[var(--blue)] heading-brutal italic mr-3">Q.</span>
-              広告主として出稿を検討したい場合は？
-            </h3>
-            <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed pl-0 md:pl-10 mb-6">
-              成果報酬型のため、費用が発生するのは成果が出た場合のみです。まずはお問い合わせフォームからご相談ください。
-            </p>
-            {onAdvertiserClick && (
-              <div className="pl-0 md:pl-10">
-                <button
-                  onClick={onAdvertiserClick}
-                  className="neo-button bg-black text-white px-8 py-4 font-black uppercase tracking-tighter text-base md:text-lg italic hover:bg-[var(--blue)] transition-colors"
-                >
-                  広告主として相談する
-                </button>
+          {/* 広告主向けの質問 */}
+          <div className="space-y-3 pt-4">
+            <div className="flex justify-end">
+              <div className="max-w-[85%] md:max-w-[75%]">
+                <p className="text-right font-black text-[10px] md:text-xs tracking-widest text-gray-400 mb-2">あなた</p>
+                <div className="bg-black text-white neo-border p-5 md:p-6">
+                  <p className="font-black text-base md:text-xl leading-relaxed tracking-tight">広告主として出稿を検討したい場合は？</p>
+                </div>
               </div>
-            )}
+            </div>
+            <div className="flex justify-start">
+              <div className="max-w-[85%] md:max-w-[75%]">
+                <p className="font-black text-[10px] md:text-xs tracking-widest text-[var(--blue)] mb-2">G2</p>
+                <div className="bg-[var(--bg)] neo-border neo-shadow p-5 md:p-6">
+                  <p className="text-sm md:text-base font-bold text-gray-600 leading-relaxed mb-6">
+                    成果報酬型のため、費用が発生するのは成果が出た場合のみです。まずはお問い合わせフォームからご相談ください。
+                  </p>
+                  {onAdvertiserClick && (
+                    <button
+                      onClick={onAdvertiserClick}
+                      className="neo-button bg-black text-white px-8 py-4 font-black uppercase tracking-tighter text-base md:text-lg italic hover:bg-[var(--blue)] transition-colors"
+                    >
+                      広告主として相談する
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

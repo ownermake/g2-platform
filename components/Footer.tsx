@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const Footer: React.FC = () => {
   return (
@@ -46,8 +47,8 @@ const Footer: React.FC = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-end gap-8 pt-10 border-t border-white/10">
           <div className="flex gap-12 text-[10px] font-black uppercase tracking-widest opacity-40">
-             <a href="#" className="hover:text-white transition-colors">プライバシーポリシー</a>
-             <a href="#" className="hover:text-white transition-colors">利用規約</a>
+             <Link to="/privacy" className="hover:text-white transition-colors uppercase">プライバシーポリシー</Link>
+             <Link to="/terms" className="hover:text-white transition-colors uppercase">利用規約</Link>
           </div>
           <p className="text-[9px] font-black tracking-[0.4em] uppercase opacity-20">© 2026 G2. 限界を超え、その先へ。</p>
         </div>

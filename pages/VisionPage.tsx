@@ -26,28 +26,36 @@ const VisionPage: React.FC = () => {
               未来への投資へと変える。
             </p>
           </div>
+          <div className="max-w-4xl mt-10 space-y-6 text-base md:text-lg font-bold text-gray-600 leading-relaxed">
+            <p>
+              G2は、株式会社G2が運営するアフィリエイト・サービス・プロバイダ（ASP）です。広告主の案件と、メディア運営者であるパートナーをつなぎ、成果報酬型広告が正しく回る場所をつくります。
+            </p>
+            <p>
+              私たちが目指すのは、案件の数で勝負することではありません。媒体に合った案件を厳選して提案し、条件を明確にし、成果をデータで見える化する。そうやって、広告主とパートナーの両方にとって「続けられる」仕組みにすることです。
+            </p>
+          </div>
         </div>
       </section>
       {/* ... (rest of the content remains the same) */}
       <section className="px-6 md:px-10 mb-40">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            { 
-              num: '01', 
-              title: 'TRANSPARENCY', 
-              desc: '不透明な中間コストを排除。すべてのデータをオープンにし、フェアな取引環境を構築します。',
+            {
+              num: '01',
+              title: 'TRANSPARENCY',
+              desc: '成果条件と承認基準を明確にし、クリックから成果、承認・非承認までをレポートで確認できる仕組みにします。条件が分からなければ、納得して取り組むことはできません。',
               color: 'bg-white'
             },
-            { 
-              num: '02', 
-              title: 'STABILITY', 
-              desc: '瞬間最大風速ではなく、長く安定して積み上がる「質の高い成果」を評価基準にします。',
+            {
+              num: '02',
+              title: 'QUALITY',
+              desc: '案件の数ではなく、質で選びます。金融・美容・健康・EC・通販・エンタメ・教育・アプリの案件の中から、媒体に合ったものを厳選して提案します。',
               color: 'bg-[var(--blue)] text-white'
             },
-            { 
-              num: '03', 
-              title: 'EMPOWERMENT', 
-              desc: 'テクノロジーの力で、広告主とパートナーが互いの可能性を最大化し合えるエコシステムを作ります。',
+            {
+              num: '03',
+              title: 'PARTNERSHIP',
+              desc: '媒体を「掲載先」ではなく「事業パートナー」として扱います。媒体ごとに提案を変え、報酬や条件の交渉にも対応し、スピード感を持って返します。',
               color: 'bg-black text-white'
             }
           ].map((pillar, i) => (
@@ -67,6 +75,29 @@ const VisionPage: React.FC = () => {
         </div>
       </section>
 
+      {/* G2の約束（具体的な数字・ルール） */}
+      <section className="px-6 md:px-10 mb-40">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="heading-brutal text-3xl md:text-5xl mb-4 italic">G2の約束、具体的に</h2>
+          <p className="text-lg md:text-xl font-black text-gray-600 mb-12 max-w-3xl leading-relaxed">
+            ビジョンは、言葉だけでは伝わりません。G2が実際にどう運営しているか、そのルールです。
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            {[
+              { title: '6つのジャンル', desc: '金融・美容・健康・EC・通販・エンタメ・教育・アプリ。幅広く扱いながら、媒体に合うものを選びます。' },
+              { title: '登録無料・審査あり', desc: 'パートナー登録は無料です。登録には審査があり、審査を通過した方に案件を提案します。' },
+              { title: '月末締め・翌々月15日払い', desc: '報酬は月末締め、翌々月15日に指定口座へ振り込みます。振込手数料はパートナーの負担です。' },
+              { title: 'SNS広告が得意', desc: 'Meta広告やTikTok広告など、SNS広告で配信する媒体の支援を得意としています。' },
+            ].map((item) => (
+              <div key={item.title} className="bg-white neo-border neo-shadow p-8">
+                <h3 className="heading-brutal text-xl md:text-2xl mb-4 italic">{item.title}</h3>
+                <p className="font-bold text-sm md:text-base text-gray-600 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Evolution Section */}
       <section className="bg-black text-white py-32 md:py-64 overflow-hidden relative border-b-4 border-black">
         <div className="absolute inset-0 earth-grid opacity-20 pointer-events-none"></div>
@@ -83,8 +114,8 @@ const VisionPage: React.FC = () => {
               </h2>
               <div className="space-y-12">
                 {[
-                  { label: "NOW / THE CHAOS", desc: "分断されたデータ。不透明な計測。短期的な搾取。業界に蔓延するノイズを私たちが一掃します。" },
-                  { label: "FUTURE / G2 STANDARD", desc: "接続された意志。絶対的な透明性。永続的な共栄。G2が創り出すのは、国境なき信頼のネットワークです。" }
+                  { label: "NOW / いま、よくあること", desc: "案件はたくさんあるのに、自分の媒体に合うものが見つからない。成果の条件が分かりにくく、承認されるかどうかが読めない。そんな状態では、安心して取り組むことができません。" },
+                  { label: "FUTURE / G2が目指す姿", desc: "媒体ごとに合う案件を提案し、条件を事前に明確にし、成果をデータで振り返る。広告主もパートナーも、納得して続けられる。そんな当たり前の取引を、G2の標準にしていきます。" }
                 ].map((item, i) => (
                   <div key={i} className={`p-8 neo-border ${i === 1 ? 'border-[var(--blue)] bg-white/5' : 'border-white/20'}`}>
                     <div className={`text-xs font-black mb-4 tracking-widest ${i === 1 ? 'text-[var(--blue)]' : 'opacity-40'}`}>{item.label}</div>
@@ -130,7 +161,7 @@ const VisionPage: React.FC = () => {
             次世代のスタンダードを共に定義しませんか？
           </p>
           <a 
-            href="https://trident.catsys.jp/"
+            href="https://trident.catsys.jp/partner/register/"
             target="_blank"
             rel="noopener noreferrer"
             className="neo-button inline-block bg-white text-black px-12 py-6 heading-brutal text-2xl md:text-4xl italic hover:bg-black hover:text-white transition-colors"

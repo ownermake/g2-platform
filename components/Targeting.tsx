@@ -2,10 +2,10 @@
 import React from 'react';
 
 interface TargetingProps {
-  onActionClick?: () => void;
+  onAdvertiserClick?: () => void;
 }
 
-const Targeting: React.FC<TargetingProps> = ({ onActionClick }) => {
+const Targeting: React.FC<TargetingProps> = ({ onAdvertiserClick }) => {
   return (
     <section id="targeting" className="bg-[#F2F2F2] py-20 md:py-32 px-6 md:px-10 overflow-hidden">
       <div className="max-w-7xl mx-auto">
@@ -42,14 +42,25 @@ const Targeting: React.FC<TargetingProps> = ({ onActionClick }) => {
                 </p>
               </div>
 
-              <p className="text-sm md:text-base font-bold mb-12 leading-relaxed opacity-90 max-w-lg z-10">
+              <p className="text-sm md:text-base font-bold mb-6 leading-relaxed opacity-90 max-w-lg z-10">
                 発信力・広告運用・集客スキルを、成果報酬として正当に評価されたい方へ。
                 G2は、案件数の多さを売りにするASPではありません。
               </p>
 
+              <div className="flex flex-wrap gap-2 md:gap-3 mb-12 z-10">
+                {['SNS広告', 'ブログ・サイト', '動画'].map((media) => (
+                  <span key={media} className="bg-black text-white px-3 md:px-4 py-2 font-black text-xs md:text-sm tracking-tight border-2 border-white">
+                    {media}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xs md:text-sm font-bold mb-12 leading-relaxed opacity-70 max-w-lg z-10">
+                どの媒体でも、媒体に合った案件を提案します。SNS広告での配信を得意としています。
+              </p>
+
               <div className="mt-auto z-10">
-                <a 
-                  href="https://trident.catsys.jp/"
+                <a
+                  href="https://trident.catsys.jp/partner/register/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="neo-button inline-block text-center bg-white text-black px-6 py-5 md:py-6 font-black uppercase w-full tracking-tighter text-base sm:text-lg md:text-base lg:text-xl xl:text-2xl italic hover:bg-black hover:text-white transition-colors"
@@ -92,14 +103,12 @@ const Targeting: React.FC<TargetingProps> = ({ onActionClick }) => {
               </p>
 
               <div className="mt-auto z-10">
-                <a 
-                  href="https://trident.catsys.jp/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  onClick={onAdvertiserClick}
                   className="neo-button inline-block text-center bg-black text-white px-6 py-5 md:py-6 font-black uppercase w-full tracking-tighter text-base sm:text-lg md:text-base lg:text-xl xl:text-2xl italic hover:bg-[var(--blue)] transition-colors"
                 >
-                  広告主として登録する
-                </a>
+                  広告主として相談する
+                </button>
               </div>
             </div>
           </div>

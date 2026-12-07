@@ -22,6 +22,7 @@ import ContactPage from './pages/ContactPage';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TopActionHeader from './components/TopActionHeader';
+import { useSeo } from './components/Seo';
 
 const HomePage: React.FC<{ onAdvertiserClick: () => void }> = ({ onAdvertiserClick }) => (
   <>
@@ -47,6 +48,7 @@ const App: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
+  useSeo();
   // ページ遷移アニメーション中は、切り替え前のページを表示し続ける
   const [displayLocation, setDisplayLocation] = useState(location);
 

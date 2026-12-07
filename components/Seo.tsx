@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { getColumnArticle } from './columnArticles';
 
 const SITE_URL = 'https://g2-platform.com';
 const OG_IMAGE = `${SITE_URL}/og-image.png`;
@@ -43,6 +44,11 @@ const META_BY_PATH: Record<string, PageMeta> = {
     title: 'プライバシーポリシー | G2',
     description: '株式会社G2のプライバシーポリシー。',
   },
+  '/column': {
+    title: 'コラム | G2',
+    description:
+      'G2のコラム。アフィリエイトの仕組みや始め方、疑問に思うことをわかりやすく解説します。',
+  },
 };
 
 function setMetaByName(name: string, content: string) {
@@ -83,7 +89,15 @@ export function useSeo() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const meta = META_BY_PATH[pathname] ?? META_BY_PATH['/'];
+    // コラム記事ページはスラッグからメタ情報を引く
+    let meta = META_BY_PATH[pathname];
+    if (!meta && pathname.startsWith('/column/')) {
+      const article = getColumnArticle(pathname.replace('/column/', ''));
+      if (article) {
+        meta = { title: `${article.title} | G2`, description: article.description };
+      }
+    }
+    meta = meta ?? META_BY_PATH['/'];
     const url = pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${pathname}`;
 
     document.title = meta.title;

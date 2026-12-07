@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const GuidePage: React.FC = () => {
   return (
@@ -205,6 +206,27 @@ const GuidePage: React.FC = () => {
           <p className="mt-12 text-center font-bold text-sm md:text-base text-white/60 leading-relaxed">
             そのほか、TikTok や X など、SNS広告での配信にも対応しています。G2はSNS広告での配信を得意としています。
           </p>
+        </div>
+      </section>
+      {/* 関連記事 */}
+      <section className="px-6 md:px-10 mb-32">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="heading-brutal text-3xl md:text-5xl mb-12 italic">関連記事</h2>
+          <Link
+            to="/column/affiliate-toha"
+            className="block bg-white neo-border neo-shadow p-8 md:p-10 hover:-translate-y-2 transition-transform duration-300"
+          >
+            <span className="font-black text-sm text-gray-400">コラム</span>
+            <h3 className="heading-brutal text-2xl md:text-3xl mt-4 mb-4 italic leading-tight">
+              アフィリエイトとは？仕組みと始め方をわかりやすく解説
+            </h3>
+            <p className="font-bold text-sm md:text-base text-gray-600 leading-relaxed">
+              アフィリエイト（成果報酬型広告）の仕組みをわかりやすく解説。広告主・ASP・パートナーの役割、成果と報酬の流れ、ほかの広告との違い、始め方4ステップ。
+            </p>
+            <span className="inline-block mt-6 font-black text-base text-[var(--blue)]">
+              記事を読む →
+            </span>
+          </Link>
         </div>
       </section>
       <div className="marquee-container -rotate-2">

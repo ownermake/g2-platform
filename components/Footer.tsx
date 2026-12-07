@@ -47,6 +47,7 @@ const Footer: React.FC = () => {
 
         <div className="flex flex-col md:flex-row justify-between items-end gap-8 pt-10 border-t border-white/10">
           <div className="flex gap-12 text-[10px] font-black uppercase tracking-widest opacity-40">
+             <Link to="/column" className="hover:text-white transition-colors uppercase">コラム</Link>
              <Link to="/privacy" className="hover:text-white transition-colors uppercase">プライバシーポリシー</Link>
              <Link to="/terms" className="hover:text-white transition-colors uppercase">利用規約</Link>
           </div>

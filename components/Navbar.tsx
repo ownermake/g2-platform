@@ -11,6 +11,7 @@ const Navbar: React.FC<NavbarProps> = () => {
   const navItems: { label: string; to: string }[] = [
     { label: 'ホーム', to: '/' },
     { label: 'アフィリエイト', to: '/guide' },
+    { label: 'コラム', to: '/column' },
     { label: 'ビジョン', to: '/vision' },
     { label: '会社概要', to: '/company' },
     { label: 'お問い合わせ', to: '/contact' },

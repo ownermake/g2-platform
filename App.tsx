@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import About from './components/About';
+import ColumnSection from './components/ColumnSection';
 import RewardFlow from './components/RewardFlow';
 import DiagnosticChart from './components/DiagnosticChart';
 import CtaBanner from './components/CtaBanner';
@@ -31,6 +32,7 @@ const HomePage: React.FC<{ onAdvertiserClick: () => void }> = ({ onAdvertiserCli
     <Hero onAdvertiserClick={onAdvertiserClick} />
     <TrustBar />
     <About />
+    <ColumnSection />
     <RewardFlow />
     <Targeting onAdvertiserClick={onAdvertiserClick} />
     <Genres />
@@ -40,25 +42,6 @@ const HomePage: React.FC<{ onAdvertiserClick: () => void }> = ({ onAdvertiserCli
     <HowToStart />
     <DiagnosticChart />
     <Company />
-    <section className="px-6 md:px-10 mb-32">
-      <div className="max-w-7xl mx-auto">
-        <Link
-          to="/column"
-          className="block bg-white neo-border neo-shadow p-8 md:p-10 hover:-translate-y-2 transition-transform duration-300"
-        >
-          <span className="font-black text-xs tracking-[0.3em] uppercase text-gray-400">G2 Column</span>
-          <h2 className="heading-brutal text-2xl md:text-4xl mt-4 mb-4 italic">
-            コラム：アフィリエイトを、わかりやすく。
-          </h2>
-          <p className="font-bold text-sm md:text-base text-gray-600 leading-relaxed">
-            アフィリエイトとは？仕組みと始め方をわかりやすく解説——仕組み、ほかの広告との違い、始め方4ステップ。
-          </p>
-          <span className="inline-block mt-6 font-black text-base text-[var(--blue)]">
-            コラムを読む →
-          </span>
-        </Link>
-      </div>
-    </section>
     <CtaBanner onAdvertiserClick={onAdvertiserClick} dark heading="一緒に、始めませんか。" />
   </>
 );

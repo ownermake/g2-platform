@@ -98,6 +98,54 @@ const HAJIMEKATA_STEPS = [
   },
 ];
 
+const ERABIKATA_POINTS = [
+  {
+    no: '01',
+    title: 'ポイント1：案件の質 — 自分の媒体に合う案件があるか',
+    desc: [
+      'まず見るのは、自分の媒体に合う案件があるかどうかです。案件の数が多くても、自分の読者やフォロワーに合わないものばかりでは、成果にはつながりにくいからです。',
+      'G2は、案件の数ではなく、媒体に合ったものを厳選して提案するASPです。対応ジャンルは、金融・美容・健康・EC・通販・エンタメ・教育・アプリの6つです。この中から、媒体の種類や読者層に合うものを提案します。',
+      '登録する前に、「自分の媒体に合う案件がありそうか」を確かめておくのが第一歩です。ジャンルが合っていても、自分の集客方法と合わなければ成果は出にくいものです。媒体の種類や読者層を伝えて、それに合う案件を提案してくれるかどうかも見ておきましょう。',
+    ],
+  },
+  {
+    no: '02',
+    title: 'ポイント2：条件の明確さ — 何が「成果」になるか分かるか',
+    desc: [
+      '次に見るのは、条件の明確さです。案件ごとに、「何をしたら成果になるのか」と「承認される条件は何か」が決まっています。たとえば、申込みが成果になるのか、購入や受講開始が成果になるのかは、案件によって異なります。',
+      '始める前にこれらを確認できるASPを選びましょう。条件があいまいなまま配信を始めると、成果が出ても承認されない、ということが起きかねません。',
+      'G2では、提案する案件ごとに掲載条件や成果条件を確認してから、配信する案件を選ぶ流れになっています。条件を確認するときは、成果条件だけでなく、承認までの流れも見ておきましょう。成果が発生しても、承認されるまでは報酬になりません。承認・非承認の結果はレポートで確認できるので、配信を始めたあとも数字を見ながら改善できます。',
+    ],
+  },
+  {
+    no: '03',
+    title: 'ポイント3：報酬の支払いルール — いつ、どう支払われるか',
+    desc: [
+      '報酬の支払いルールも、登録前に確認しておきたいポイントです。見るのは、締め日・支払日・振込手数料の3つです。',
+      'G2の支払いルールは、月末締めで、翌々月15日に指定口座へ振り込む形です。振込手数料はパートナーの負担です。成果の発生と承認の状況は、レポートで確認できます。',
+      '「いつ支払われるのか」「手数料は誰が負担するのか」がはっきりしているかどうかは、長く付き合うASPを選ぶうえで大事な判断材料です。',
+    ],
+  },
+  {
+    no: '04',
+    title: 'ポイント4：サポート — 相談できる相手がいるか',
+    desc: [
+      '4つ目は、サポートです。案件選びに迷ったときや、条件の交渉をしたいときに、相談できる担当者がいるかどうかを見ましょう。',
+      'G2では、媒体をビジネスパートナーとして、媒体ごとに合った案件の提案や、報酬・条件の交渉の相談に対応しています。登録後も、案件選びや条件について相談できる窓口があります。サポートの有無は、登録前の案内だけでは分かりにくいこともあります。相談できる窓口があるかどうかを確かめておくと安心です。',
+      '一人で悩まずに聞ける相手がいるかどうかは、特に始めたばかりの時期には大きな違いになります。',
+    ],
+  },
+  {
+    no: '05',
+    title: 'ポイント5：媒体との相性 — 自分の集客方法に合っているか',
+    desc: [
+      '最後は、媒体との相性です。ASPごとに得意な集客方法やジャンルがあります。自分の集客方法に合っているかどうかを確認しましょう。',
+      'たとえばG2は、SNS広告（Meta・TikTok）での配信が得意です。InstagramやTikTokで集客している媒体の方には、その強みが合います。ブログやサイトで集客している場合は、そちらに合う案件があるかどうかを見ます。',
+      '同じ案件でも、届ける媒体や集客方法によって反応は変わります。自分の媒体の特性に合った提案をしてくれるASPを選ぶことが大切です。',
+    ],
+  },
+];
+
 const CtaSection: React.FC = () => (
   <section className="mb-20 md:mb-28">
     <div className="p-8 md:p-12 bg-[var(--blue)] text-white neo-border neo-shadow text-center">
@@ -460,6 +508,118 @@ const HajimekataBody: React.FC = () => (
   </>
 );
 
+const ErabikataBody: React.FC = () => (
+  <>
+    {/* 結論 */}
+    <section className="mb-20 md:mb-28">
+      <div className="p-8 md:p-12 bg-white neo-border neo-shadow">
+        <h2 className="heading-brutal text-2xl md:text-4xl mb-6 italic">
+          結論：見るべき5つのポイント
+        </h2>
+        <div className="space-y-6 text-base md:text-lg font-bold text-gray-600 leading-relaxed">
+          <p>ASPを選ぶときに見るべきポイントは、次の5つです。</p>
+          <ol className="list-decimal list-inside space-y-3">
+            <li>案件の質</li>
+            <li>条件の明確さ</li>
+            <li>報酬の支払いルール</li>
+            <li>サポート</li>
+            <li>媒体との相性</li>
+          </ol>
+          <p>1つずつ見ていきます。</p>
+        </div>
+      </div>
+    </section>
+
+    {/* 5つのポイント */}
+    <section className="mb-20 md:mb-28">
+      <h2 className="heading-brutal text-3xl md:text-5xl mb-4 italic">
+        5つのポイントを、1つずつ
+      </h2>
+      <p className="text-lg md:text-xl font-black text-gray-600 mb-12 leading-relaxed">
+        ASPを選ぶときに確認したい5つのポイントを、G2の場合にあてはめながら解説します。
+      </p>
+      <div className="space-y-6">
+        {ERABIKATA_POINTS.map((point) => (
+          <div key={point.no} className="flex flex-col sm:flex-row gap-4 sm:gap-6 p-6 md:p-8 bg-white neo-border neo-shadow">
+            <span className="shrink-0 w-12 h-12 bg-black text-white flex items-center justify-center font-black text-lg">
+              {point.no}
+            </span>
+            <div>
+              <h3 className="heading-brutal text-xl md:text-2xl mb-4 italic">{point.title}</h3>
+              <div className="space-y-4">
+                {point.desc.map((paragraph, index) => (
+                  <p key={index} className="font-bold text-sm md:text-base text-gray-600 leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* 注意点 */}
+    <section className="mb-20 md:mb-28">
+      <h2 className="heading-brutal text-3xl md:text-5xl mb-12 italic">
+        注意点：登録は無料でも、審査がある
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="bg-white neo-border neo-shadow p-8 md:p-10">
+          <h3 className="heading-brutal text-xl md:text-2xl mb-4 italic">登録が無料でも、審査がある</h3>
+          <p className="font-bold text-sm md:text-base text-gray-600 leading-relaxed">
+            登録が無料でも、審査があるASPは少なくありません。G2のパートナー登録にも審査があります。媒体の内容を確認してから、案件の提案へ進みます。
+          </p>
+        </div>
+        <div className="bg-white neo-border neo-shadow p-8 md:p-10">
+          <h3 className="heading-brutal text-xl md:text-2xl mb-4 italic">「必ず稼げる」という説明には注意</h3>
+          <p className="font-bold text-sm md:text-base text-gray-600 leading-relaxed">
+            「必ず稼げる」といった約束だけをうたう説明には注意しましょう。成果は、媒体と案件の相性や、届け方によって変わります。条件を確認し、自分の媒体に合う形で始めることが大切です。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* まとめ */}
+    <section className="mb-20 md:mb-28">
+      <div className="p-8 md:p-12 bg-black text-white neo-border neo-shadow">
+        <h2 className="heading-brutal text-2xl md:text-4xl mb-6 italic">まとめ：5つのポイントをチェックしてから登録する</h2>
+        <div className="space-y-6 text-base md:text-lg font-bold leading-relaxed opacity-90">
+          <ol className="list-decimal list-inside space-y-3">
+            <li>案件の質：自分の媒体に合う案件があるか</li>
+            <li>条件の明確さ：成果条件・承認条件が事前に分かるか</li>
+            <li>報酬の支払いルール：締め日・支払日・手数料がはっきりしているか</li>
+            <li>サポート：相談できる担当者がいるか</li>
+            <li>媒体との相性：自分の集客方法に合っているか</li>
+          </ol>
+          <p>
+            この5つを確認してから登録すれば、始めてからのミスマッチは減らせます。G2へのパートナー登録は無料です。登録後に、媒体に合った案件の提案を受けられます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <CtaSection />
+
+    {/* 関連リンク */}
+    <section className="mb-8">
+      <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+        <Link to="/column" className="font-black text-base md:text-lg underline">
+          ← コラム一覧に戻る
+        </Link>
+        <div className="flex flex-col sm:flex-row gap-4">
+          <Link to="/column/affiliate-toha" className="font-black text-base md:text-lg underline">
+            アフィリエイトとは？を読む →
+          </Link>
+          <Link to="/column/affiliate-hajimekata" className="font-black text-base md:text-lg underline">
+            アフィリエイトの始め方を読む →
+          </Link>
+        </div>
+      </div>
+    </section>
+  </>
+);
+
 const ColumnArticle: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const article = slug ? getColumnArticle(slug) : undefined;
@@ -469,6 +629,7 @@ const ColumnArticle: React.FC = () => {
   }
 
   const isHajimekata = article.slug === 'affiliate-hajimekata';
+  const isErabikata = article.slug === 'asp-erabikata';
 
   return (
     <div className="pt-48 md:pt-64 pb-24 bg-[var(--bg)] overflow-x-clip">
@@ -485,6 +646,8 @@ const ColumnArticle: React.FC = () => {
             <h1 className="heading-brutal text-4xl sm:text-6xl md:text-7xl leading-[1.1] mb-8 tracking-tighter">
               {isHajimekata ? (
                 <>アフィリエイトの始め方｜<br />登録から初成果までの<br />4ステップ</>
+              ) : isErabikata ? (
+                <>ASPの選び方｜<br />見るべき5つのポイント</>
               ) : (
                 <>アフィリエイトとは？<br />仕組みと始め方を<br />わかりやすく解説</>
               )}
@@ -492,7 +655,9 @@ const ColumnArticle: React.FC = () => {
             <p className="text-lg md:text-xl font-bold text-gray-600 leading-relaxed">
               {isHajimekata
                 ? '「アフィリエイトを始めたいけど、何から手をつければいいのかわからない」「登録したら、すぐに広告を出せるの？」——そんな疑問に、G2で始める場合の流れを順番に答えます。'
-                : '「アフィリエイトで稼げるって聞いたけど、そもそもアフィリエイトって何？」「どうやってお金になるの？」——そんな疑問に、仕組みから始め方まで順番に答えます。'}
+                : isErabikata
+                  ? '「アフィリエイトを始めたいけど、ASPはどこに登録すればいいの？」——そう迷う方は少なくありません。ASPはいくつもありますが、見るべきところは「案件の数」だけではありません。この記事では、ASPを選ぶときに確認したい5つのポイントを、G2の場合にあてはめながら解説します。'
+                  : '「アフィリエイトで稼げるって聞いたけど、そもそもアフィリエイトって何？」「どうやってお金になるの？」——そんな疑問に、仕組みから始め方まで順番に答えます。'}
             </p>
           </div>
         </div>
@@ -500,7 +665,7 @@ const ColumnArticle: React.FC = () => {
 
       <div className="px-6 md:px-10">
         <div className="max-w-4xl mx-auto">
-          {isHajimekata ? <HajimekataBody /> : <TohaBody />}
+          {isHajimekata ? <HajimekataBody /> : isErabikata ? <ErabikataBody /> : <TohaBody />}
         </div>
       </div>
     </div>

@@ -23,6 +23,14 @@ export const COLUMN_ARTICLES: ColumnArticleMeta[] = [
     datePublished: '2026-12-09',
     keywords: ['アフィリエイト 始め方', 'アフィリエイト 登録', 'アフィリエイト 審査'],
   },
+  {
+    slug: 'asp-erabikata',
+    title: 'ASPの選び方｜見るべき5つのポイント',
+    description:
+      'ASPを選ぶときに見るべき5つのポイント（案件の質、条件の明確さ、報酬の支払いルール、サポート、媒体との相性）を解説。特定の会社名を出しての比較はしない。',
+    datePublished: '2026-12-11',
+    keywords: ['アフィリエイト ASP 選び方', 'ASP 選び方', 'ASP 比較'],
+  },
 ];
 
 export function getColumnArticle(slug: string): ColumnArticleMeta | undefined {
